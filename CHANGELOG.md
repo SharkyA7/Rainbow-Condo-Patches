@@ -1,3 +1,9 @@
+## [1.0.10](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.9...v1.0.10) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* Use trimIndent() for clean inline smali syntax ([eaec9bf](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/eaec9bf7045f1bbed9b2b5c43e26954026593d64))
+
 ## [1.0.9](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.8...v1.0.9) (2026-12-10)
 
 ### 🐛 Bug Fixes
