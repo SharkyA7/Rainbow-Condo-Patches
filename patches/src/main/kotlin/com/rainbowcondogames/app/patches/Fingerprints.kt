@@ -30,18 +30,12 @@ object GetsAdsFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
     filters = listOf(
-        // Filter 1: Find the HTTP URL construction for "/api/auth/me" - most unique
+        // Filter 1: The most unique string in this method - the API endpoint
         string("/api/auth/me"),
-        // Filter 2: Look for HttpURLConnection usage
-        methodCall(
-            definingClass = "Ljava/net/HttpURLConnection;",
-            name = "setRequestProperty"
-        ),
-        // Filter 3: Look for "Authorization" header
+        // Filter 2: Authorization header string
         string("Authorization"),
-        // Filter 4: Look for badge field extraction
+        // Filter 3: Badge field extraction
         string("badge"),
-        // Note: "vip" is in the AD_FREE array in <clinit>, not in getsAds method
     )
 )
 
