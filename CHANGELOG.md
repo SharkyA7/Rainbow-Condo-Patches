@@ -1,3 +1,9 @@
+## [1.0.9](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.8...v1.0.9) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* Fix inline smali syntax error (remove leading whitespace) ([1456b73](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/1456b73e3123938049f9630973a6291ebab5fbad))
+
 ## [1.0.8](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.7...v1.0.8) (2026-12-10)
 
 ### 🐛 Bug Fixes
