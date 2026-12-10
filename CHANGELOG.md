@@ -1,3 +1,9 @@
+## [1.0.5](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.4...v1.0.5) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* Remove PUBLIC access flag from fingerprints (methods are package-private static) ([2e3284b](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/2e3284b2188269144e5761dd1a008f3b3d65168e))
+
 ## [1.0.4](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.3...v1.0.4) (2026-12-10)
 
 ### 🐛 Bug Fixes
