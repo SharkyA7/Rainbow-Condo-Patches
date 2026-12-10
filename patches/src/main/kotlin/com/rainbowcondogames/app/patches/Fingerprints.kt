@@ -36,6 +36,25 @@ object GetsAdsFingerprint : Fingerprint(
         string("Authorization"),
         // Filter 3: Badge field extraction
         string("badge"),
+        // Filter 4: Bearer token prefix
+        string("Bearer "),
+        // Filter 5: JSON account field
+        string("account"),
+        // Filter 6: JSONObject.optJSONObject call - unique to this method
+        methodCall(
+            definingClass = "Lorg/json/JSONObject;",
+            name = "optJSONObject"
+        ),
+        // Filter 7: HttpURLConnection.setRequestProperty call - unique to this method
+        methodCall(
+            definingClass = "Ljava/net/HttpURLConnection;",
+            name = "setRequestProperty"
+        ),
+        // Filter 8: URL.openConnection call - unique to this method
+        methodCall(
+            definingClass = "Ljava/net/URL;",
+            name = "openConnection"
+        ),
     )
 )
 
@@ -69,6 +88,16 @@ object MightShowFingerprint : Fingerprint(
         methodCall(
             definingClass = "Lcom/rainbowcondogames/app/GameAds;",
             name = "lowMemory"
+        ),
+        // Filter 5: ActivityManager.getSystemService call
+        methodCall(
+            definingClass = "Landroid/content/Context;",
+            name = "getSystemService"
+        ),
+        // Filter 6: ActivityManager.getMemoryInfo call
+        methodCall(
+            definingClass = "Landroid/app/ActivityManager;",
+            name = "getMemoryInfo"
         ),
     )
 )
