@@ -1,3 +1,9 @@
+## [1.0.6](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.5...v1.0.6) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* Strengthen fingerprints with more string and methodCall filters ([bf2b4a9](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/bf2b4a9b66f8810a8fb40b042dcfbd6bcfd889f1))
+
 ## [1.0.5](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.4...v1.0.5) (2026-12-10)
 
 ### 🐛 Bug Fixes
