@@ -17,7 +17,7 @@ Rainbow Condo is a Unity-based game by Rainbow Condo Games. The game includes a 
 
 - **App**: Rainbow Condo
 - **Package**: `com.rainbowcondogames.app`
-- **Tested version**: 0.1.0 (versionCode 16)
+- **Tested version**: 0.1.0 (versionCode 29)
 - **Architecture**: arm64-v8a, armeabi-v7a
 - **File type**: APK
 
