@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-10T16:49:01",
-  "description": "## [1.0.8](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.7...v1.0.8) (2026-12-10)\n\n### 🐛 Bug Fixes\n\n* Ultra-minimal fingerprints (just class, method, one string filter) ([6155c79](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/6155c79ae9640a7f7d422ff1c87d3d1efc70945e))",
-  "download_url": "https://github.com/SharkyA7/Rainbow-Condo-Patches/releases/download/v1.0.8/patches-1.0.8.mpp",
+  "created_at": "2026-12-10T17:03:38",
+  "description": "## [1.0.9](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.8...v1.0.9) (2026-12-10)\n\n### 🐛 Bug Fixes\n\n* Fix inline smali syntax error (remove leading whitespace) ([1456b73](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/1456b73e3123938049f9630973a6291ebab5fbad))",
+  "download_url": "https://github.com/SharkyA7/Rainbow-Condo-Patches/releases/download/v1.0.9/patches-1.0.9.mpp",
   "signature_download_url": "",
-  "version": "1.0.8"
+  "version": "1.0.9"
 }
