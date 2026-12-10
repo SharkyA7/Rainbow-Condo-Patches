@@ -10,15 +10,14 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "com.rainbowcondogames.app.patches"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
+        name = "Rainbow Condo Patches"
+        description = "Patches for Rainbow Condo Game (remove ads, etc.)"
+        source = "git@github.com:yourusername/rainbow-condo-patches.git"
+        author = "Your Name"
         contact = "na"
         website = "na"
         license = "GPLv3"
