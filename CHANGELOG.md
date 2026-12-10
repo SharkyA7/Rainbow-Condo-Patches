@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.1...v1.0.2) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* Simplify GetsAdsFingerprint filters for better matching ([7e210a1](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/7e210a161c5529431e90ddd1f3b7f862010ae96c))
+
 ## [1.0.1](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.0...v1.0.1) (2026-12-10)
 
 ### 🐛 Bug Fixes
