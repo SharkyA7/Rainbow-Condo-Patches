@@ -32,28 +32,12 @@ object GetsAdsFingerprint : Fingerprint(
     filters = listOf(
         // Filter 1: The most unique string in this method - the API endpoint
         string("/api/auth/me"),
-        // Filter 2: Authorization header string
-        string("Authorization"),
-        // Filter 3: Badge field extraction
+        // Filter 2: Badge field extraction
         string("badge"),
-        // Filter 4: Bearer token prefix
-        string("Bearer "),
-        // Filter 5: JSON account field
-        string("account"),
-        // Filter 6: JSONObject.optJSONObject call - unique to this method
-        methodCall(
-            definingClass = "Lorg/json/JSONObject;",
-            name = "optJSONObject"
-        ),
-        // Filter 7: HttpURLConnection.setRequestProperty call - unique to this method
+        // Filter 3: HttpURLConnection.setRequestProperty call - verified in smali
         methodCall(
             definingClass = "Ljava/net/HttpURLConnection;",
             name = "setRequestProperty"
-        ),
-        // Filter 8: URL.openConnection call - unique to this method
-        methodCall(
-            definingClass = "Ljava/net/URL;",
-            name = "openConnection"
         ),
     )
 )
@@ -79,25 +63,10 @@ object MightShowFingerprint : Fingerprint(
             definingClass = "Ljava/lang/String;",
             name = "contains"
         ),
-        // Filter 3: Look for isEmpty check
-        methodCall(
-            definingClass = "Ljava/lang/String;",
-            name = "isEmpty"
-        ),
-        // Filter 4: Look for lowMemory method call
+        // Filter 3: Look for lowMemory method call
         methodCall(
             definingClass = "Lcom/rainbowcondogames/app/GameAds;",
             name = "lowMemory"
-        ),
-        // Filter 5: ActivityManager.getSystemService call
-        methodCall(
-            definingClass = "Landroid/content/Context;",
-            name = "getSystemService"
-        ),
-        // Filter 6: ActivityManager.getMemoryInfo call
-        methodCall(
-            definingClass = "Landroid/app/ActivityManager;",
-            name = "getMemoryInfo"
         ),
     )
 )
