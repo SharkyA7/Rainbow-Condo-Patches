@@ -41,8 +41,7 @@ object GetsAdsFingerprint : Fingerprint(
         string("Authorization"),
         // Filter 4: Look for badge field extraction
         string("badge"),
-        // Filter 5: Look for AD_FREE array iteration - "vip" is in the array
-        string("vip"),
+        // Note: "vip" is in the AD_FREE array in <clinit>, not in getsAds method
     )
 )
 
