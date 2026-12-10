@@ -1,3 +1,9 @@
+## [1.0.8](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.7...v1.0.8) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* Ultra-minimal fingerprints (just class, method, one string filter) ([6155c79](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/6155c79ae9640a7f7d422ff1c87d3d1efc70945e))
+
 ## [1.0.7](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.6...v1.0.7) (2026-12-10)
 
 ### 🐛 Bug Fixes
