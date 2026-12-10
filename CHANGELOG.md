@@ -1,3 +1,9 @@
+## [1.0.3](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.2...v1.0.3) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* Remove 'vip' filter from GetsAdsFingerprint (it's in <clinit>, not getsAds) ([1c42693](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/1c4269396e9e3681bdfd3d85305980ad34fc9b18))
+
 ## [1.0.2](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.1...v1.0.2) (2026-12-10)
 
 ### 🐛 Bug Fixes
