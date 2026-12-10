@@ -1,3 +1,9 @@
+## [1.0.7](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.6...v1.0.7) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* Simplify fingerprints to minimal verified filters ([413ac20](https://github.com/SharkyA7/Rainbow-Condo-Patches/commit/413ac20a7e79d56bc9c1405a968f17649bea8ca9))
+
 ## [1.0.6](https://github.com/SharkyA7/Rainbow-Condo-Patches/compare/v1.0.5...v1.0.6) (2026-12-10)
 
 ### 🐛 Bug Fixes
