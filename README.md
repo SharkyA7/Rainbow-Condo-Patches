@@ -1,40 +1,96 @@
-# 👋🧩 Morphe Patches template
+# Rainbow Condo Patches
 
-Template repository for Morphe Patches.
+Morphe patches for **Rainbow Condo** (package: `com.rainbowcondogames.app`).
 
-## ❓ About
+## 🎮 About the Game
 
-Patches for apps I like.
+Rainbow Condo is a Unity-based game by Rainbow Condo Games. The game includes a web-based ad system implemented in Java (`GameAds.java`) that loads ads from `rainbowcondogames.com` in a WebView overlay.
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+## 🩹 Available Patches
 
-### How to use these patches
+| Patch | Default | What it does |
+|-------|---------|--------------|
+| **Disable Ads Completely** | ✅ Enabled | Patches `GameAds.getsAds()` to always return `false`. The ad system initializes but the server check returns "no ads", so no ads are ever shown. |
+| **Prevent Ad Loading** | ❌ Disabled | Patches `GameAds.mightShow()` to always return `false`. The ad system never initializes at all - no network requests, no WebView creation. |
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/SharkyA7/Rainbow-Condo-Patches
+## 📱 Compatibility
 
-<a href="https://morphe.software/add-source?github=SharkyA7/Rainbow-Condo-Patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
-</a>
+- **App**: Rainbow Condo
+- **Package**: `com.rainbowcondogames.app`
+- **Tested version**: 0.1.0 (versionCode 16)
+- **Architecture**: arm64-v8a, armeabi-v7a
+- **File type**: APK
 
-## 🩹 Patches list
+> ⚠️ **Experimental**: Future versions are marked as experimental. The patches may work on newer versions but are not guaranteed.
 
-<!-- PATCHES_START -->
-> **[v1.0.0](https://github.com/SharkyA7/Rainbow-Condo-Patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+## 🔧 How it Works
 
-| # | App | Patches | Version | Package |
-|---|---|---|---|---|
-| 1 | [**Rainbow Condo**](PATCHES.md#rainbow-condo-comrainbowcondogamesapp) | 2 | `0.1.0` | [`com.rainbowcondogames.app`](https://play.google.com/store/apps/details?id=com.rainbowcondogames.app) |
-<!-- PATCHES_END -->
+The game's ad system (`GameAds.java`) works like this:
 
-### 🛠️ Building locally
+1. `GameActivity.onCreate()` calls `GameAds.start()`
+2. `GameAds.mightShow()` checks if ads should be attempted (not spectating, has session, not low memory)
+3. If yes, `GameAds.getsAds()` makes an HTTP request to `/api/auth/me` with a Bearer token
+4. The server responds with user account info including a `badge` field
+5. If badge ∈ {"vip", "vipplus", "owner", "admin", "mod"} → no ads (AD_FREE)
+6. Otherwise → loads WebView from `https://rainbowcondogames.com/app-game-ads`
 
-- Run `./gradlew buildAndroid`
-- The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
-- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
-  like any other patch bundle.
+**Patch 1 (Disable Ads Completely)** hooks `getsAds()` to return `false` immediately - step 5 always passes.
 
-See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
+**Patch 2 (Prevent Ad Loading)** hooks `mightShow()` to return `false` immediately - step 2 never passes.
+
+## 📥 Installation
+
+### Via Morphe Manager (Recommended)
+
+1. Open Morphe Manager
+2. Go to **Patch Sources** → **Add Source**
+3. Enter: `https://github.com/SharkyA7/Rainbow-Condo-Patches.git`
+4. Enable the patches you want
+5. Patch your Rainbow Condo APK
+
+### Manual
+
+1. Download `patches-1.0.0.mpp` from the [latest release](https://github.com/SharkyA7/Rainbow-Condo-Patches/releases)
+2. Open in [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) or Morphe Manager
+3. Select patches and apply to your Rainbow Condo APK
+
+## ⚙️ Which Patch Should I Use?
+
+| Use Case | Recommended Patch |
+|----------|-------------------|
+| Most users | **Disable Ads Completely** (default) |
+| Want to minimize app modifications | **Prevent Ad Loading** |
+| One doesn't work | Try the other |
+
+Both achieve the same result (no ads) but at different points in the ad loading flow.
+
+## 🛠️ Development
+
+Built with [morphe-patcher](https://github.com/MorpheApp/morphe-patcher) and [morphe-patches-template](https://github.com/MorpheApp/morphe-patches-template).
+
+### Building locally
+
+```bash
+./gradlew buildAndroid
+# Output: patches/build/libs/patches-*.mpp
+```
+
+### Patch structure
+
+```
+patches/src/main/kotlin/com/rainbowcondogames/app/patches/
+├── Fingerprints.kt          # Method signatures to locate target code
+├── DisableAdsPatch.kt       # Patch 1: getsAds() → false
+├── PreventAdLoadingPatch.kt # Patch 2: mightShow() → false
+└── shared/
+    └── Constants.kt         # App compatibility configuration
+```
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+GPL-3.0 - See [LICENSE](LICENSE)
+
+## 🙏 Credits
+
+- [Morphe App](https://github.com/MorpheApp) - Patching framework
+- Rainbow Condo Games - The game being patched
