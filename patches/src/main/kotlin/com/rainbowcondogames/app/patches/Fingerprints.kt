@@ -26,7 +26,7 @@ import com.android.tools.smali.dexlib2.Opcode
 object GetsAdsFingerprint : Fingerprint(
     definingClass = "Lcom/rainbowcondogames/app/GameAds;",
     name = "getsAds",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    accessFlags = listOf(AccessFlags.STATIC),
     returnType = "Z",
     parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
     filters = listOf(
@@ -49,7 +49,7 @@ object GetsAdsFingerprint : Fingerprint(
 object MightShowFingerprint : Fingerprint(
     definingClass = "Lcom/rainbowcondogames/app/GameAds;",
     name = "mightShow",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    accessFlags = listOf(AccessFlags.STATIC),
     returnType = "Z",
     parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;", "Ljava/lang/String;"),
     filters = listOf(
