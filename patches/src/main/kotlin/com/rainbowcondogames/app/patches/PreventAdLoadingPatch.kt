@@ -24,10 +24,7 @@ val preventAdLoadingPatch = patch(
     execute {
         MightShowFingerprint.method.addInstructions(
             0, // Insert at the very beginning of the method
-            """
-                iconst_0
-                ireturn
-            """
+            "iconst_0\nireturn"
         )
     }
 }
