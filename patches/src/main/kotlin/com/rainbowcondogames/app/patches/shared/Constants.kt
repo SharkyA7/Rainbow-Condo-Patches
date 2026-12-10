@@ -12,12 +12,12 @@ object Constants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0xFF6B35, // Orange-ish color from app icon
         targets = listOf(
-            // Version 0.1.0 (versionCode 16) - confirmed working
+            // Version 0.1.0 (versionCode 29) - confirmed working (current build on APKMirror/UpToDown)
             AppTarget(
                 version = "0.1.0",
                 versionCodes = mapOf(
-                    SupportedAbi.ARM64_V8A to 16,
-                    SupportedAbi.ARMEABI_V7A to 16
+                    SupportedAbi.ARM64_V8A to 29,
+                    SupportedAbi.ARMEABI_V7A to 29
                 )
             ),
             // Experimental support for future versions
