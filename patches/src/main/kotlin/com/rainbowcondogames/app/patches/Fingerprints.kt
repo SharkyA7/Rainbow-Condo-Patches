@@ -30,7 +30,7 @@ object GetsAdsFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
     filters = listOf(
-        // Filter 1: Find the HTTP URL construction for "/api/auth/me"
+        // Filter 1: Find the HTTP URL construction for "/api/auth/me" - most unique
         string("/api/auth/me"),
         // Filter 2: Look for HttpURLConnection usage
         methodCall(
@@ -39,13 +39,9 @@ object GetsAdsFingerprint : Fingerprint(
         ),
         // Filter 3: Look for "Authorization" header
         string("Authorization"),
-        // Filter 4: Look for "Bearer " prefix
-        string("Bearer "),
-        // Filter 5: Look for response code check (200)
-        literal(200),
-        // Filter 6: Look for badge field extraction
+        // Filter 4: Look for badge field extraction
         string("badge"),
-        // Filter 7: Look for AD_FREE array iteration
+        // Filter 5: Look for AD_FREE array iteration - "vip" is in the array
         string("vip"),
     )
 )
